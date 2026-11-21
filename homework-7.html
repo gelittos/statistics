@@ -215,6 +215,159 @@
             thresholds cannot establish convergence in distribution.
           </p>
         </section>
+        <section aria-labelledby="bayes-title">
+          <h2 id="bayes-title">Part 2 — Conditional probability and Bayesian inference</h2>
+        
+          <p>
+            Conditional probability restricts the reference group:
+            P(A | B) = P(A ∩ B) / P(B), provided P(B) &gt; 0.
+            The same idea appeared in Homework 6, where joint counts were
+            divided by a row or column total to obtain conditional frequencies.
+            Reversing the conditioning changes the question.
+          </p>
+        
+          <div class="integration-formula">
+            Bayes' theorem: P(A | B) = P(B | A) × P(A) / P(B)
+          </div>
+        
+          <h3>Experiment 1 — How reliable is an alert?</h3>
+        
+          <p>
+            Let M mean that a message is malicious and A mean that it is
+            flagged. The detection rate is P(A | M), whereas the probability
+            that a flagged message is malicious is P(M | A).
+            Use the calculator to see how prevalence affects the latter.
+            The default values are hypothetical.
+          </p>
+        
+          <form id="bayes-alert-form" class="experiment-controls">
+            <label for="bayes-prevalence">Malicious messages (%)</label>
+            <input id="bayes-prevalence" type="number" min="0" max="100"
+              step="any" value="1" required>
+        
+            <label for="bayes-detection">Detection rate (%)</label>
+            <input id="bayes-detection" type="number" min="0" max="100"
+              step="any" value="90" required>
+        
+            <label for="bayes-false-positive">False-positive rate (%)</label>
+            <input id="bayes-false-positive" type="number" min="0" max="100"
+              step="any" value="5" required>
+        
+            <button type="submit">Calculate alert reliability</button>
+          </form>
+        
+          <div class="table-scroll">
+            <table class="results-table">
+              <caption>Expected counts per 10,000 messages</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Message type</th>
+                  <th scope="col">Messages</th>
+                  <th scope="col">Alerts</th>
+                </tr>
+              </thead>
+              <tbody id="bayes-alert-body"></tbody>
+            </table>
+          </div>
+        
+          <p id="bayes-alert-result" role="status"></p>
+        
+          <p class="desc">
+            These are expected counts, not simulated or observed records.
+            In a real deployment, prevalence and detector performance
+            may differ across populations and over time.
+          </p>
+        </section>
+        
+        <section aria-labelledby="beta-title">
+          <h2 id="beta-title">Experiment 2 — Updating an unknown click probability</h2>
+        
+          <p>
+            Let θ be an unknown probability of clicking a phishing link.
+            We assume that, conditional on θ, each person gives one independent
+            response with the same click probability.
+          </p>
+        
+          <dl>
+            <dt><strong>Prior</strong></dt>
+            <dd>A distribution that describes uncertainty about θ before the current data.</dd>
+        
+            <dt><strong>Likelihood</strong></dt>
+            <dd>
+              The probability of the observed click count as a function of θ.
+              The data are fixed and θ varies; the likelihood is not a
+              probability distribution over θ.
+            </dd>
+        
+            <dt><strong>Posterior</strong></dt>
+            <dd>
+              The updated distribution of θ, obtained by multiplying the prior
+              density by the likelihood and dividing by the integral of that product.
+            </dd>
+          </dl>
+        
+          <div class="integration-formula">
+            With s clicks in n trials: likelihood ∝ θ<sup>s</sup>(1 − θ)<sup>n − s</sup>
+            <br>
+            Prior Beta(a, b) → posterior Beta(a + s, b + n − s)
+            <br>
+            Posterior mean = (a + s) / (a + b + n)
+          </div>
+        
+          <p>
+            The omitted binomial coefficient depends on the observed counts,
+            not on θ, so it cancels during normalization.
+            Beta is a conjugate prior: after the update, the posterior
+            belongs to the same family of distributions.
+          </p>
+        
+          <form id="bayes-beta-form" class="experiment-controls">
+            <label for="bayes-trials">People observed</label>
+            <input id="bayes-trials" type="number" min="1" max="1000000"
+              step="1" value="10" required>
+        
+            <label for="bayes-clicks">Clicks observed</label>
+            <input id="bayes-clicks" type="number" min="0" max="1000000"
+              step="1" value="3" required>
+        
+            <button type="submit">Compare prior updates</button>
+          </form>
+        
+          <div class="table-scroll">
+            <table class="results-table">
+              <caption>Two priors updated with the same data</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Prior</th>
+                  <th scope="col">Prior mean</th>
+                  <th scope="col">Posterior</th>
+                  <th scope="col">Posterior mean</th>
+                </tr>
+              </thead>
+              <tbody id="bayes-beta-body"></tbody>
+            </table>
+          </div>
+        
+          <p id="bayes-beta-result" role="status"></p>
+        
+          <h3>What can change the conclusion?</h3>
+        
+          <p>
+            A prior can incorporate relevant previous evidence. Comparing
+            plausible priors shows how much the conclusion depends on that
+            choice. With fixed Beta priors, their relative weight decreases
+            as n grows. Try 3 clicks out of 10 and then 300 out of 1,000
+            to keep the observed rate fixed while changing the sample size.
+          </p>
+        
+          <p>
+            More data do not repair a poor model or biased sampling. For
+            example, repeated responses from the same person may violate
+            the independence assumption. A posterior can become the prior
+            for a later update, provided the new likelihood properly
+            represents the new evidence and old data are not counted twice.
+          </p>
+        </section>
       </main>
 
       <footer>
