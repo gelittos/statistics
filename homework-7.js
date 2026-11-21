@@ -137,3 +137,104 @@ convergenceModel.addEventListener("change", () => {
 });
 
 runConvergence();
+
+const bayesAlertForm = document.querySelector("#bayes-alert-form");
+const bayesAlertBody = document.querySelector("#bayes-alert-body");
+const bayesAlertResult = document.querySelector("#bayes-alert-result");
+
+const bayesBetaForm = document.querySelector("#bayes-beta-form");
+const bayesBetaBody = document.querySelector("#bayes-beta-body");
+const bayesBetaResult = document.querySelector("#bayes-beta-result");
+
+function formatBayesPercent(value) {
+  return `${(100 * value).toFixed(2)}%`;
+}
+
+function readBayesRate(id) {
+  return document.querySelector(id).valueAsNumber / 100;
+}
+
+function calculateBayesAlert() {
+  const prevalence = readBayesRate("#bayes-prevalence");
+  const detection = readBayesRate("#bayes-detection");
+  const falsePositive = readBayesRate("#bayes-false-positive");
+
+  const trueAlert = detection * prevalence;
+  const falseAlert = falsePositive * (1 - prevalence);
+  const alertProbability = trueAlert + falseAlert;
+
+  const population = 10000;
+  const expected = probability => (population * probability).toFixed(2);
+
+  bayesAlertBody.replaceChildren();
+
+  appendConvergenceRow(bayesAlertBody, [
+    "Malicious", expected(prevalence), expected(trueAlert)
+  ]);
+  appendConvergenceRow(bayesAlertBody, [
+    "Legitimate", expected(1 - prevalence), expected(falseAlert)
+  ]);
+  appendConvergenceRow(bayesAlertBody, [
+    "Total", population, expected(alertProbability)
+  ]);
+
+  if (alertProbability === 0) {
+    bayesAlertResult.textContent =
+      "P(M | A) is undefined: the model predicts no alerts.";
+    return;
+  }
+
+  bayesAlertResult.textContent =
+    `P(A) = ${formatBayesPercent(alertProbability)}. ` +
+    `P(M | A) = ${formatBayesPercent(trueAlert / alertProbability)}.`;
+}
+
+function calculateBayesBeta() {
+  const n = document.querySelector("#bayes-trials").valueAsNumber;
+  const s = document.querySelector("#bayes-clicks").valueAsNumber;
+
+  bayesBetaBody.replaceChildren();
+
+  if (s > n) {
+    bayesBetaResult.textContent =
+      "The number of clicks cannot exceed the number of people.";
+    return;
+  }
+
+  const priors = [[1, 1], [2, 8]];
+  const posteriorMeans = [];
+
+  for (const [a, b] of priors) {
+    const posteriorA = a + s;
+    const posteriorB = b + n - s;
+    const posteriorMean = posteriorA / (posteriorA + posteriorB);
+
+    posteriorMeans.push(posteriorMean);
+
+    appendConvergenceRow(bayesBetaBody, [
+      `Beta(${a}, ${b})`,
+      formatBayesPercent(a / (a + b)),
+      `Beta(${posteriorA}, ${posteriorB})`,
+      formatBayesPercent(posteriorMean)
+    ]);
+  }
+
+  const difference = 100 * Math.abs(posteriorMeans[0] - posteriorMeans[1]);
+
+  bayesBetaResult.textContent =
+    `Observed click rate: ${formatBayesPercent(s / n)}. ` +
+    `Difference between posterior means: ${difference.toFixed(2)} percentage points.`;
+}
+
+bayesAlertForm.addEventListener("submit", event => {
+  event.preventDefault();
+  calculateBayesAlert();
+});
+
+bayesBetaForm.addEventListener("submit", event => {
+  event.preventDefault();
+  calculateBayesBeta();
+});
+
+calculateBayesAlert();
+calculateBayesBeta();
