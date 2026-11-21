@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+      name="description"
+      content="Modes of Convergence in Probability Theory"
+    >
+
+    <title>Homework 7 | Gabriele Sottile · 2205153</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="index.html">STATISTICS</a>
+        <span class="meta">
+          MSc in Cybersecurity · A.Y. 2026/27
+        </span>
+      </header>
+
+      <main id="main">
+        <a class="back" href="index.html">← All homework</a>
+
+        <section class="hero">
+          <div class="eyebrow">Homework 07</div>
+          <h1>Convergence and Bayesian Inference</h1>
+          <p class="intro">
+            How sample averages converge, and how evidence updates
+            probabilities and estimates.
+          </p>
+        </section>
+        
+        <section aria-labelledby="convergence-title">
+          <h2 id="convergence-title">Part 1 — Modes of convergence</h2>
+        
+          <p>
+            Random variables can converge in different senses. The mode
+            of convergence tells us what becomes close as the sample grows:
+            individual trajectories, the probability of a large error,
+            the mean squared error, or the distributions.
+          </p>
+        
+          <div class="table-scroll">
+            <table class="results-table">
+              <caption>Four ways random variables can converge</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mode</th>
+                  <th scope="col">Definition</th>
+                  <th scope="col">Role in this homework</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">In probability</th>
+                  <td>P(|Yₙ − Y| &gt; ε) → 0 for every ε &gt; 0.</td>
+                  <td>The weak law of large numbers.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Almost surely</th>
+                  <td>Yₙ → Y along trajectories with probability one.</td>
+                  <td>The strong law of large numbers.</td>
+                </tr>
+                <tr>
+                  <th scope="row">In mean square (L²)</th>
+                  <td>E[(Yₙ − Y)²] → 0.</td>
+                  <td>The sample mean has mean squared error σ²/n in our models.</td>
+                </tr>
+                <tr>
+                  <th scope="row">In distribution</th>
+                  <td>Fₙ(t) → F(t) at every continuity point of F.</td>
+                  <td>The central limit theorem for standardized fluctuations.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        
+          <p>
+            Almost sure convergence and mean-square convergence each imply
+            convergence in probability. Convergence in probability implies
+            convergence in distribution. Almost sure and mean-square convergence
+            do not generally imply one another. When the limit is a constant,
+            convergence in distribution also implies convergence in probability.
+          </p>
+        
+          <p>
+            For example, let Yₙ be independent, equal to 1 with probability 1/n
+            and 0 otherwise. Both P(Yₙ = 1) and E[Yₙ²] tend to zero, so Yₙ
+            converges to zero in probability and in mean square. But the sum of
+            the probabilities 1/n diverges. By the second Borel–Cantelli lemma,
+            the value 1 occurs infinitely often with probability one, so there
+            is no almost sure convergence to zero.
+          </p>
+        
+          <h3>Why does √n appear?</h3>
+        
+          <p>
+            The variance of a sum is the sum of the individual variances plus
+            twice the sum of the pairwise covariances. Independence makes those
+            covariances zero. With common variance σ², the sum has variance nσ²
+            and standard deviation σ√n. Dividing the sum by n gives a sample
+            mean with variance σ²/n and standard deviation σ/√n.
+          </p>
+        
+          <div class="integration-formula">
+            Sample mean: X̄ₙ = Sₙ/n
+            <br>
+            Standardized fluctuation: Zₙ = √n(X̄ₙ − μ)/σ
+          </div>
+        
+          <p>
+            The law of large numbers describes where the sample mean settles.
+            The classical central limit theorem describes the limiting
+            distribution of Zₙ for i.i.d. observations with finite, positive
+            variance. It does not say that each trajectory of Zₙ converges.
+            In statistical inference, σ/√n is the standard error of the mean:
+            quadrupling n halves this error under the stated model.
+          </p>
+        
+          <p>
+            Zero covariance is enough for variance additivity, but it is not
+            enough for the classical CLT. If every observation equals the same
+            random variable W, then Sₙ = nW and Var(Sₙ) = n² Var(W).
+            Repeating the same observation does not improve the sample mean.
+          </p>
+        </section>
+        
+        <section aria-labelledby="convergence-lab-title">
+          <h2 id="convergence-lab-title">Simulation: LLN and CLT</h2>
+        
+          <p>
+            Each run generates 2,000 independent trajectories. Within each
+            trajectory, observations are added one at a time. We inspect
+            the same trajectories at n = 10, 50, 100, 500 and 1,000.
+          </p>
+        
+          <form id="convergence-form" class="experiment-controls">
+            <label for="convergence-model">Model</label>
+            <select id="convergence-model">
+              <option value="rademacher">Rademacher (−1 or +1)</option>
+              <option value="bernoulli">Bernoulli (p = 0.3)</option>
+            </select>
+            <button type="submit">Run simulation</button>
+          </form>
+        
+          <p id="convergence-status" role="status"></p>
+        
+          <div class="table-scroll">
+            <table class="results-table">
+              <caption>Concentration of the sample mean around μ</caption>
+              <thead>
+                <tr>
+                  <th scope="col">n</th>
+                  <th scope="col">Mean on path 1</th>
+                  <th scope="col">Mean on path 2</th>
+                  <th scope="col">Mean on path 3</th>
+                  <th scope="col">Fraction with |X̄ₙ − μ| &gt; 0.1</th>
+                  <th scope="col">Empirical mean squared error</th>
+                  <th scope="col">Theoretical MSE: σ²/n</th>
+                </tr>
+              </thead>
+              <tbody id="convergence-lln"></tbody>
+            </table>
+          </div>
+        
+          <div class="table-scroll">
+            <table class="results-table">
+              <caption>Standardized fluctuations: empirical CDF vs normal CDF</caption>
+              <thead>
+                <tr>
+                  <th scope="col">n</th>
+                  <th scope="col">P(Zₙ ≤ −1)</th>
+                  <th scope="col">P(Zₙ ≤ 0)</th>
+                  <th scope="col">P(Zₙ ≤ 1)</th>
+                </tr>
+              </thead>
+              <tbody id="convergence-clt"></tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Standard normal</th>
+                  <td>0.1587</td>
+                  <td>0.5000</td>
+                  <td>0.8413</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        
+          <p class="desc">
+            The CLT table estimates each probability by the fraction
+            of trajectories at or below the threshold. The comparison
+            uses three points of the CDF. Estimates need not improve at
+            every step: the scores are discrete and the number of simulated
+            trajectories is finite.
+          </p>
+        
+          <p class="notice">
+            Finite simulations illustrate these theorems. A few trajectories
+            cannot prove almost sure convergence, and agreement at three
+            thresholds cannot establish convergence in distribution.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Gabriele Sottile · Student ID 2205153</span>
+        <span>Statistics · Sapienza University of Rome</span>
+      </footer>
+    </div>
+
+    <script src="homework-7.js"></script>
+  </body>
+</html>
