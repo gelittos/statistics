@@ -82,6 +82,99 @@
             </table>
           </div>
         </section>
+        <section aria-labelledby="regression-plot-title">
+          <h2 id="regression-plot-title">The same points, two fitted lines</h2>
+        
+          <p>
+            Both lines pass through the point of means. The solid blue line
+            predicts Y from X and minimizes squared vertical errors. The dashed
+            orange line predicts X from Y and minimizes squared horizontal errors.
+            The dots are the observations; the diamond marks the point of means.
+          </p>
+        
+          <svg id="regression-plot"
+            viewBox="0 0 640 360"
+            role="img"
+            aria-labelledby="regression-svg-title regression-svg-description"
+            style="display:block; width:100%; max-width:720px; height:auto">
+            <title id="regression-svg-title">Scatter plot and fitted lines</title>
+            <desc id="regression-svg-description"></desc>
+            <g id="regression-drawing"></g>
+          </svg>
+        </section>
+        
+        <section aria-labelledby="regression-theory-title">
+          <h2 id="regression-theory-title">Where do the two lines come from?</h2>
+        
+          <p>
+            For the prediction ŷ = a + bx, least squares chooses the intercept
+            a and slope b that minimize Q = Σ(yᵢ − a − bxᵢ)².
+            Setting the derivative with respect to a to zero gives
+            a = ȳ − bx̄. This is why the fitted line passes through (x̄, ȳ).
+          </p>
+        
+          <div class="integration-formula">
+            Sxx = Σ(xᵢ − x̄)² ··· Syy = Σ(yᵢ − ȳ)² ··· Sxy = Σ(xᵢ − x̄)(yᵢ − ȳ)
+            <br>
+            Q(b) = Syy − 2bSxy + b²Sxx
+          </div>
+        
+          <p>
+            Differentiating gives Q′(b) = −2Sxy + 2bSxx.
+            If Sxx is positive, the minimum occurs at b = Sxy/Sxx.
+            Swapping X and Y gives the second regression.
+          </p>
+        
+          <div class="integration-formula">
+            Predict Y: ŷ = ȳ + (Sxy/Sxx)(x − x̄)
+            <br>
+            Predict X: x̂ = x̄ + (Sxy/Syy)(y − ȳ)
+            <br>
+            Pearson correlation: r = Sxy / √(Sxx · Syy)
+          </div>
+        
+          <p>
+            When both variables vary, the product of the two slopes equals
+            Sxy²/(Sxx · Syy) = r². Its nonnegative square root is |r|.
+            To recover r itself, use the common sign of the slopes.
+            Correlation is symmetric and has no units. A regression slope,
+            in contrast, depends on which variable is predicted and on its units.
+          </p>
+        </section>
+        
+        <section aria-labelledby="uncorrelated-title">
+          <h2 id="uncorrelated-title">Why independence implies zero covariance</h2>
+        
+          <p>
+            Suppose X and Y have finite second moments. If they are independent,
+            their joint distribution is the product of their marginal
+            distributions. For discrete variables this gives:
+          </p>
+        
+          <div class="integration-formula">
+            E[XY] = Σₓ Σᵧ xy P(X=x, Y=y)
+            <br>
+            = Σₓ Σᵧ xy P(X=x) P(Y=y)
+            <br>
+            = (Σₓ x P(X=x)) (Σᵧ y P(Y=y)) = E[X]E[Y].
+          </div>
+        
+          <p>
+            Therefore Cov(X,Y) = E[XY] − E[X]E[Y] = 0.
+            The same factorization holds with integrals in place of sums.
+            If both variances are positive, the population correlation ρ
+            is also zero. A finite random sample from this population
+            need not have sample correlation r exactly equal to zero.
+          </p>
+        
+          <h3>The converse fails: try Y = X²</h3>
+          <p>
+            Give equal probability to the three pairs (−1,1), (0,0) and (1,1).
+            The positive and negative contributions to covariance cancel, so
+            the correlation is zero. Yet P(Y=0 | X=0) = 1, while P(Y=0) = 1/3.
+            Knowing X changes the distribution of Y: the variables are dependent.
+          </p>
+        </section>
       </main>
 
       <footer>
