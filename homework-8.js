@@ -197,6 +197,7 @@ function runRegression() {
     } else {
       addResult("Pearson r", "Undefined: both variables must have positive variance.");
     }
+    drawRegressionPlot(pairs, meanX, meanY, slopeYX, slopeXY);
 
     statusBox.textContent = `Completed using ${n} paired observations.`;
   } catch (error) {
@@ -210,6 +211,8 @@ form.addEventListener("submit", event => {
 });
 
 input.addEventListener("input", () => {
+  document.querySelector("#regression-drawing").replaceChildren();
+  document.querySelector("#regression-svg-description").textContent = "";
   results.replaceChildren();
   statusBox.textContent = "Dataset changed. Fit the lines again.";
 });
