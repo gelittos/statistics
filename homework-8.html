@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+      name="description"
+      content="the concept of correlation"
+    >
+
+    <title>Homework 8 | Gabriele Sottile · 2205153</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="index.html">STATISTICS</a>
+        <span class="meta">
+          MSc in Cybersecurity · A.Y. 2026/27
+        </span>
+      </header>
+
+      <main id="main">
+        <a class="back" href="index.html">← All homework</a>
+
+        <section class="hero">
+          <div class="eyebrow">Homework 08</div>
+          <h1>Correlation and Regression</h1>
+          <p class="intro">
+            Fit both least-squares lines and compare their slopes
+            with Pearson's correlation coefficient.
+          </p>
+        </section>
+        
+        <section aria-labelledby="regression-title">
+          <h2 id="regression-title">One dataset, two prediction problems</h2>
+        
+          <p>
+            Predicting Y from X minimizes squared errors in Y.
+            Predicting X from Y minimizes squared errors in X.
+            Both fitted lines pass through the point of means.
+          </p>
+        
+          <form id="regression-form">
+            <label for="regression-data">
+              Paired observations: one x,y pair per line.
+              Use a decimal point for non-integer values.
+            </label>
+            <br>
+            <textarea id="regression-data" rows="6" cols="32" required>1,4
+        2,8
+        3,6
+        4,10
+        5,12</textarea>
+            <div class="experiment-controls">
+              <button type="submit">Fit both regression lines</button>
+            </div>
+          </form>
+        
+          <p id="regression-status" role="status"></p>
+        
+          <div class="table-scroll">
+            <table class="results-table">
+              <caption>Least-squares results</caption>
+              <thead>
+                <tr><th scope="col">Quantity</th><th scope="col">Value</th></tr>
+              </thead>
+              <tbody id="regression-results"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Gabriele Sottile · Student ID 2205153</span>
+        <span>Statistics · Sapienza University of Rome</span>
+      </footer>
+    </div>
+
+    <script src="homework-8.js"></script>
+  </body>
+</html>
