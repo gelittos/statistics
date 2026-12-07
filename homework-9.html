@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulate Poisson arrivals, prove the correlation bound and compare linear and quadratic least squares.">
+  <title>Homework 9 | Gabriele Sottile · 2205153</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hw9 { max-width: 880px }
+    .hw9 section + section { margin-top: 3rem }
+    .hw9 nav { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem }
+    .hw9 label { display:grid; gap:.3rem; font-size:.9rem }
+    .hw9 textarea { max-width:100%; padding:.7rem; font:inherit }
+    .hw9 figure { margin:1.5rem 0 }
+    .hw9 canvas { display:block; width:100%; height:240px }
+    .hw9 figcaption { font-size:.9rem }
+    .hw9 details { margin:1rem 0 }
+    .hw9 summary { cursor:pointer; font-weight:600 }
+  </style>
+  <script src="homework-9.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top"><a class="brand" href="index.html">STATISTICS</a><span class="meta">MSc in Cybersecurity · A.Y. 2026/27</span></header>
+    <main id="main" class="hw9">
+      <a class="back" href="index.html">← All homework</a>
+      <div class="hero">
+        <div class="eyebrow">Homework 09</div>
+        <h1>Poisson arrivals and quadratic regression</h1>
+        <nav aria-label="Exercises"><a href="#poisson">1 · Poisson process</a><a href="#bound">1.B · Cauchy–Schwarz</a><a href="#regression">2 · Regression</a></nav>
+      </div>
+      <noscript>Enable JavaScript to run the experiments. The mathematical proofs are available below.</noscript>
+      <section id="poisson">
+        <h2>1. When does the k-th event arrive?</h2>
+        <p>Each path starts at time zero. Wₖ is the gap between events k − 1 and k. Tₖ is the elapsed time from the start to event k. Compare their empirical cumulative distributions with the theoretical curves.</p>
+        <form class="experiment-controls" id="simulation">
+          <label>Rate λ per minute<input id="rate" type="number" min=".01" max="100" step="any" value="2" required></label>
+          <label>Arrival index k<input id="order" type="number" min="1" max="30" value="3" required></label>
+          <label>Paths<input id="runs" type="number" min="1" max="50000" value="10000" required></label>
+          <label>Random seed<input id="seed" type="number" min="0" max="4294967295" value="20261207" required></label>
+          <button>Run simulation</button>
+        </form>
+        <p id="simulation-status" role="status"></p>
+        <div id="distributions"></div>
+        <details open><summary>Deriving the waiting-time distributions</summary>
+          <p>For a homogeneous Poisson process, N(t) has a Poisson distribution with mean λt. The first wait exceeds t exactly when no event occurs by t. Hence P(W₁ &gt; t) = P(N(t) = 0) = exp(−λt). At each arrival the process restarts independently with the same law (the strong Markov property). All successive gaps are therefore independent exponential variables with rate λ.</p>
+          <div class="integration-formula">P(Wₖ ≤ t) = 1 − exp(−λt)<br>P(Tₖ ≤ t) = P(N(t) ≥ k) = 1 − exp(−λt) Σⱼ₌₀ᵏ⁻¹ (λt)ʲ / j! &nbsp; (t ≥ 0)</div>
+          <p>Differentiating the second expression cancels all but the last term, giving the density λᵏ tᵏ⁻¹ exp(−λt)/(k−1)!, the Gamma density with shape k and rate λ. Since Tₖ is the sum of k independent gaps, its mean is k/λ and its variance is k/λ². A single gap has mean 1/λ and variance 1/λ². At k = 1 the two observations coincide on every path.</p>
+        </details>
+      </section>
+      <section id="bound">
+        <h2>1.B. Why Pearson’s r lies between −1 and 1</h2>
+        <p>For real vectors x and y, the squared distance ‖x − ty‖² is nonnegative for every real t. If y ≠ 0, expand and complete the square.</p>
+        <div class="integration-formula">‖x − ty‖² = ‖y‖²(t − (x·y)/‖y‖²)² + ‖x‖² − (x·y)²/‖y‖²</div>
+        <p>Set t = (x·y)/‖y‖². Nonnegativity gives (x·y)² ≤ ‖x‖²‖y‖². Taking square roots proves Cauchy–Schwarz. If y = 0 both sides vanish. Equality holds exactly for linearly dependent vectors.</p>
+        <p>Pearson’s r is the dot product of the centered observations divided by the product of their norms. For two nonconstant variables, Cauchy–Schwarz gives |r| ≤ 1. Equality means that the centered observations are proportional.</p>
+        <details><summary>Extension to Hölder’s inequality</summary><p>Choose p,q &gt; 1 with 1/p + 1/q = 1. For nonzero vectors set aᵢ = |xᵢ|/‖x‖ₚ and bᵢ = |yᵢ|/‖y‖q. Weighted AM–GM gives aᵢbᵢ ≤ aᵢᵖ/p + bᵢᑫ/q. Summing yields at most 1 because both normalized power sums equal 1. Multiplication by the norms gives Σ|xᵢyᵢ| ≤ ‖x‖ₚ‖y‖q. Zero vectors satisfy the inequality directly. Taking p = q = 2 recovers Cauchy–Schwarz.</p></details>
+      </section>
+      <section id="regression">
+        <h2>2. Does curvature explain more variation?</h2>
+        <p>Fit a line and a parabola to the same observations from <a href="homework-8.html">Homework 8</a>. Switch the prediction direction or try a symmetric parabola to see how the two measures of fit behave.</p>
+        <form id="fit">
+          <label>Observations · one x,y pair per line<textarea id="pairs" rows="5" cols="28" required>1,4
+2,8
+3,6
+4,10
+5,12</textarea></label>
+          <div class="experiment-controls">
+            <label>Prediction<select id="direction"><option value="y">Y from X</option><option value="x">X from Y</option></select></label>
+            <button>Fit models</button><button type="button" id="original">HW8 data</button><button type="button" id="symmetric">Try y = x²</button>
+          </div>
+        </form>
+        <p id="fit-status" role="status"></p>
+        <div id="models"></div>
+        <details open><summary>Interpreting the coefficient of determination</summary>
+          <p>For predictor u and response v, least squares minimizes SSE = Σ(vᵢ − a − buᵢ − cuᵢ²)². With an intercept and a nonconstant response, R² = 1 − SSE / Σ(vᵢ − v̄)². Setting c = 0 recovers the line, so adding the quadratic term can only maintain or increase the in-sample R².</p>
+          <p>The fitted line has slope Sᵤᵥ/Sᵤᵤ, where S denotes a centered sum of products. Its R² is Sᵤᵥ²/(Sᵤᵤ Sᵥᵥ) = r(u,v)². The parabola has the same R² as the line exactly when the quadratic term gives no reduction in SSE. With at least three distinct predictor values this is equivalent to c = 0. With just two, u² is already a linear combination of 1 and u on the observed points and the coefficients are not uniquely identifiable.</p>
+          <p>For either fit with an intercept, residuals are orthogonal to the fitted values and have mean zero. Thus Cov(v,v̂) = Var(v̂), and R² = Corr(v,v̂)² whenever both variances are positive. Constant predictions give an undefined correlation. A constant response also makes the centered R² undefined.</p>
+        </details>
+      </section>
+    </main>
+    <footer><span>Gabriele Sottile · Student ID 2205153</span><span>Statistics · Sapienza University of Rome</span></footer>
+  </div>
+</body>
+</html>
