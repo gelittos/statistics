@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homework 10 | Gabriele Sottile · 2205153</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main section {margin:2.5rem 0} .hw-form {display:flex;flex-wrap:wrap;gap:.8rem;align-items:end}
+    .hw-form label {display:grid;font-size:.88rem;gap:.2rem} .hw-form input,.hw-form button {font:inherit;padding:.45rem;width:7rem}
+    .hw-form button {width:auto;cursor:pointer} figure {margin:1rem 0} svg {width:100%;height:auto;max-width:780px}
+    .result {overflow:auto} table {border-collapse:collapse} th,td {padding:.4rem .8rem;border-bottom:1px solid #ccd4d5;text-align:left}
+    details {margin:.8rem 0} summary {cursor:pointer;font-weight:bold} .formula {padding:.7rem 1rem;border-left:3px solid #28658a;background:#edf3f4}
+  </style>
+  <script defer src="homework-10.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header class="top"><a class="brand" href="index.html">STATISTICS</a><span class="meta">MSc in Cybersecurity · A.Y. 2026/27</span></header>
+<main id="main"><a class="back" href="index.html">← All homework</a>
+<div class="hero"><div class="eyebrow">Homework 10</div><h1>Growth, mean reversion and rare events</h1>
+<p class="intro">Compare two continuous-time models, follow rare category counts to their Poisson limit, and bound a tail probability from moments.</p></div>
+<section><h2>1. Two paths under paired shocks</h2>
+<p>Both processes start at 1.5. The geometric Brownian motion (GBM) receives noise proportional to its level. The Ornstein–Uhlenbeck process (OU) receives additive noise and drifts towards level m. The experiment uses 200 exact time steps and 2,000 pairs of paths. The graph shows the first pair.</p>
+<form class="hw-form" id="run"><label>GBM drift μ<input name="mu" type="number" step="any" min="-1" max="1" value=".12" required></label>
+<label>GBM volatility σ<input name="vol" type="number" step="any" min="0" max="1" value=".24" required></label>
+<label>OU speed κ<input name="speed" type="number" step="any" min=".01" max="10" value="1.5" required></label>
+<label>OU target m<input name="level" type="number" step="any" min="-3" max="3" value="1" required></label>
+<label>OU noise η<input name="noise" type="number" step="any" min="0" max="2" value=".24" required></label>
+<label>Horizon T<input name="time" type="number" step="any" min=".1" max="5" value="3" required></label>
+<label>Seed<input name="seed" type="number" min="0" max="4294967295" value="42" required></label><button>Simulate</button></form>
+<p id="status" role="status"></p><figure><svg id="chart" viewBox="0 0 720 300" role="img" aria-label="First simulated pair. Horizontal axis: time. Vertical axis: process level."></svg>
+<figcaption>Solid blue · GBM. Dashed orange · OU. Dotted grey · OU target m.</figcaption></figure>
+<div class="result"><table><caption>Terminal moments across all paths</caption><thead><tr><th>Model</th><th>Sample mean</th><th>Theory</th><th>Sample variance</th><th>Theory</th></tr></thead><tbody id="moments"></tbody></table></div>
+<details open><summary>Exact simulation and interpretation</summary>
+<p>For a step h = T/200, draw a fresh standard normal Z. Use the same standardized innovation for both updates to pair the experiments. This coupling gives each process its exact transition law on the grid.</p>
+<p class="formula">S′ = S exp[(μ − σ²/2)h + σ√h Z]<br>X′ = m + (X − m)e<sup>−κh</sup> + η√[(1 − e<sup>−2κh</sup>)/(2κ)] Z</p>
+<p>From a positive initial value the GBM remains positive. Its mean is S₀e<sup>μt</sup> and its variance is S₀²e<sup>2μt</sup>(e<sup>σ²t</sup> − 1). The OU conditional drift points towards m. Its mean is m + (X₀ − m)e<sup>−κt</sup>, and its variance approaches η²/(2κ). Gaussian noise allows crossings of m and negative levels. Set both noise parameters to zero to isolate the drift.</p></details></section>
+<section><h2>2. From multinomial counts to Poisson counts</h2>
+<p>Each of n independent trials yields A, B or an ordinary outcome. Set p(A) = 2/n and p(B) = 3/n. The expected rare counts stay fixed at 2 and 3. Compare the exact probability of one A and two B outcomes with its limiting value.</p>
+<div class="result"><table><thead><tr><th>Trials n</th><th>Exact multinomial</th><th>Poisson limit</th><th>Absolute gap</th></tr></thead><tbody id="rare"></tbody></table></div>
+<details open><summary>Proof for any fixed number of rare categories</summary>
+<p>Fix rates λᵢ &gt; 0 and counts kᵢ ≥ 0 for i = 1,…,d. Write Λ = Σλᵢ and K = Σkᵢ. Take pᵢ = λᵢ/n and assign probability 1 − Λ/n to the remaining category, for n &gt; Λ and n ≥ K. The multinomial mass of the rare-count vector factors as</p>
+<p class="formula">[∏<sub>j=0</sub><sup>K−1</sup>(1 − j/n)] (1 − Λ/n)<sup>n−K</sup> ∏ᵢ λᵢ<sup>kᵢ</sup>/kᵢ!.</p>
+<p>The finite product tends to 1 and the middle factor tends to e<sup>−Λ</sup>. The resulting mass ∏ᵢ [e<sup>−λᵢ</sup>λᵢ<sup>kᵢ</sup>/kᵢ!] sums to one and gives independent Poisson limits. Each rare count tends to Poisson(λᵢ). Their total is Binomial(n, Λ/n) and tends to Poisson(Λ). Including an ordinary category keeps the per-trial probabilities normalized.</p></details></section>
+<section><h2>3. Markov’s and Chebyshev’s inequalities</h2>
+<h3>Markov</h3><p>For a nonnegative random variable Y with finite mean and a &gt; 0, the pointwise inequality Y ≥ a·1{Y ≥ a} holds both on the event and outside it. Taking expectations gives E[Y] ≥ aP(Y ≥ a).</p>
+<p class="formula">P(Y ≥ a) ≤ E[Y]/a.</p>
+<h3>Chebyshev</h3><p>For X with mean b and finite variance v, apply Markov to Y = (X − b)² at threshold t², t &gt; 0. The event Y ≥ t² is precisely |X − b| ≥ t.</p>
+<p class="formula">P(|X − b| ≥ t) ≤ v/t².</p>
+<p>The indicator proof includes discrete, continuous and mixed laws. For a nonnegative variable with density f, integrating xf(x) over x ≥ a gives at least a∫<sub>a</sub><sup>∞</sup> f(x)dx. For Chebyshev integrate (x − b)²f(x) over |x − b| ≥ t in the same way.</p>
+<p>For an exponential waiting time with rate 2 per minute, the mean is 0.5 min and the variance is 0.25 min². At a = 1.5 min, Markov gives 1/3. At t = 1 min, Chebyshev gives 1/4. Both bound the same event here because a waiting time cannot fall below −0.5 min. Its exact probability is e<sup>−3</sup> ≈ 0.0498.</p></section>
+</main><footer><span>Gabriele Sottile · Student ID 2205153</span><span>Statistics · Sapienza University of Rome</span></footer></div></body></html>
