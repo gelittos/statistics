@@ -1,0 +1,455 @@
+/* 1. Palette e tipografia */
+:root {
+  color-scheme: light;
+  --white: #ffffff;
+  --paper: #fffcfd;
+  --tint: #f8eff2;
+  --highlight: #f1dce3;
+  --border: #dfcdd3;
+  --control-border: #947480;
+  --ink: #331e26;
+  --muted: #705660;
+  --garnet: #781d3b;
+  --garnet-dark: #501228;
+  --focus: #a22d56;
+  --point: #ab8995;
+  --bar: #b16a82;
+  --error: #8a163b;
+  --font: "Montserrat", system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.65 var(--font);
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+a:focus-visible { outline-offset: 6px; }
+
+h1 {
+  margin: 16px 0 24px;
+  color: var(--garnet-dark);
+  font: 500 clamp(36px, 6vw, 64px)/1.12 var(--font);
+  letter-spacing: -.035em;
+}
+
+h1 span {
+  display: block;
+  margin-top: 18px;
+  color: var(--muted);
+  font: 400 20px/1.5 var(--font);
+  letter-spacing: normal;
+}
+
+h2 {
+  margin: 0;
+  font: 400 30px/normal var(--font);
+}
+
+h3 {
+  margin: 0 0 8px;
+  font: 400 24px/1.35 var(--font);
+}
+
+/* 2. Struttura, navigazione e intestazione */
+.wrap {
+  max-width: 1060px;
+  margin: auto;
+  padding: 0 28px;
+}
+
+.top, footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0;
+}
+
+.top {
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.brand {
+  color: var(--garnet);
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-decoration: none;
+}
+
+.meta, .eyebrow {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.meta, .intro, .count, .desc, .date, footer { color: var(--muted); }
+
+.eyebrow, .num {
+  color: var(--garnet);
+  font-weight: 700;
+}
+
+.hero {
+  max-width: 850px;
+  padding: 72px 0 58px;
+}
+
+.intro { max-width: 650px; }
+
+.back {
+  display: inline-block;
+  margin-top: 36px;
+  color: var(--garnet);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  z-index: 1;
+  top: 10px;
+  left: 16px;
+  padding: 12px;
+  background: var(--white);
+}
+
+footer {
+  margin-top: 80px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+
+/* 3. Indice degli homework */
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--garnet);
+}
+
+.count, .num, .date, .side { font-size: 13px; }
+
+.entry {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 150px;
+  gap: 24px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: background-color .15s;
+}
+
+.entry:hover, .entry:focus-visible { background: var(--tint); }
+.num { padding-top: 5px; }
+.desc { margin: 0; font-size: 14px; }
+.date { margin-top: 14px; }
+.side { text-align: right; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--garnet-dark);
+  background: var(--tint);
+  font-size: 11px;
+}
+
+.open {
+  display: block;
+  margin-top: 20px;
+  color: var(--garnet);
+}
+
+/* 4. Controlli degli esperimenti e campi di testo */
+.experiment-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 12px;
+}
+
+.experiment-controls :is(input, select, button),
+#message-input, .corpus-input, .corpus-source,
+.hw-form :is(input, button), .hw9 textarea {
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+.experiment-controls :is(input, select, button) { padding: 10px 14px; }
+.experiment-controls input { width: 110px; }
+.experiment-controls select { max-width: 100%; }
+
+.experiment-controls button, .hw-form button {
+  border-color: var(--garnet);
+  background: var(--garnet);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.experiment-controls button:hover:enabled, .hw-form button:hover:enabled {
+  background: var(--garnet-dark);
+}
+
+.experiment-controls button:disabled, .hw-form button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+#message-input, .corpus-input, .corpus-source {
+  display: block;
+  width: 100%;
+}
+
+#message-input {
+  margin: 12px 0;
+  padding: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.corpus-input, .corpus-source {
+  margin: 10px 0 20px;
+  padding: 12px;
+}
+
+.corpus-input { resize: vertical; line-height: 1.5; }
+.welford-input-group { flex: 1 1 300px; }
+#welford-values { width: 100%; }
+
+/* 5. Tabelle, messaggi, formule e codice */
+.table-scroll { overflow-x: auto; margin-top: 24px; }
+.results-table { width: 100%; border-collapse: collapse; }
+
+.results-table caption {
+  padding-bottom: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.results-table :is(th, td) {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.results-table th { background: var(--tint); }
+.results-table tr.active-step { background: var(--highlight); font-weight: 600; }
+#caesar-candidates td:last-child { overflow-wrap: anywhere; }
+
+.notice, .key-result, .welford-formula, .integration-formula, main .formula {
+  border-left: 4px solid var(--garnet);
+  background: var(--tint);
+}
+
+.notice { max-width: 740px; padding: 16px 22px; border-left-width: 3px; }
+.key-result { padding: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.key-result:empty { display: none; }
+#calculation-error { color: var(--error); }
+
+.welford-formula, .integration-formula {
+  margin: 18px 0;
+  padding: 16px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.hash-example, .welford-code {
+  padding: 16px;
+  background: var(--tint);
+  line-height: 1.7;
+}
+
+.hash-example {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.welford-code {
+  margin: 18px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+/* 6. Curva, legenda e stato dell'animazione */
+.curve-panel {
+  margin-top: 36px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.curve-panel h3 { margin-top: 28px; }
+.curve-panel li { margin-bottom: 12px; }
+
+#curve-plot {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 20px auto;
+}
+
+.plot-grid { stroke: var(--border); stroke-width: 1; }
+.plot-label { fill: var(--muted); font: 10px var(--font); }
+.curve-point { fill: var(--point); }
+.curve-point.visited { fill: var(--garnet); }
+.current-ring { fill: none; stroke: var(--focus); stroke-width: 3; }
+
+.plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: 13px;
+}
+
+.plot-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.legend-all { background: var(--point); }
+.legend-visited { background: var(--garnet); }
+.legend-current { border: 2px solid var(--focus); }
+
+.infinity-indicator {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+}
+
+.infinity-indicator.active {
+  border-color: var(--focus);
+  background: var(--highlight);
+  font-weight: 600;
+}
+
+#animation-status { min-height: 3.5em; }
+
+/* 7. Frequenze e distribuzioni */
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 28px 0;
+}
+
+.frequency-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 12px;
+}
+
+.frequency-track {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--tint);
+}
+
+.frequency-bar { height: 100%; background: var(--garnet); }
+.frequency-scale { font-size: 12px; color: var(--muted); }
+
+/* 8. Grafici delle traiettorie e istogrammi campionari */
+.trajectory-card, .sampling-histogram-card {
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.trajectory-card figcaption, .sampling-histogram-card figcaption {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.trajectory-plot, .sampling-histogram {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+}
+
+.trajectory-grid, .sampling-chart-grid { stroke: currentColor; opacity: .12; }
+.trajectory-axis, .sampling-chart-axis { stroke: currentColor; opacity: .65; }
+
+.trajectory-label, .sampling-chart-label {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.trajectory-line {
+  fill: none;
+  stroke-width: 1.3;
+  stroke-opacity: .55;
+}
+
+.trajectory-expected, .sampling-chart-target {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+
+.trajectory-expected { fill: none; }
+
+.histogram-bar {
+  fill: var(--bar);
+  fill-opacity: .7;
+  stroke: var(--garnet);
+  stroke-width: .5;
+}
+
+.histogram-normal {
+  fill: none;
+  stroke: var(--garnet-dark);
+  stroke-width: 3;
+}
+
+/* 9. Layout mobile */
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  .hero { padding: 48px 0 36px; }
+  .top { flex-direction: column; gap: 5px; }
+  .entry { grid-template-columns: 1fr; gap: 10px; }
+  .side { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+  .open { margin: 0; }
+  .heading { gap: 16px; }
+  .statistics-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 4px; margin-top: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry { transition: none; }
+}
