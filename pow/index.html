@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof of Work and mining statistics | Statistics</title>
+  <meta name="description" content="Explore 900 mining searches and 1,350 branch races, then try the blockchain simulator in your browser.">
+  <link rel="stylesheet" href="project.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">← STATISTICS</a>
+    <a class="action" href="lab/" target="_blank" rel="noopener">Launch simulator ↗</a>
+  </header>
+  <main>
+    <h1>Proof of Work and mining statistics</h1>
+    <p class="lead">How many attempts does it take to mine a block? We tested three difficulty levels across 900 searches and tracked 1,350 races between competing chains.</p>
+    <section class="deck" aria-label="Project slides" aria-roledescription="carousel">
+      <div class="screen">
+        <img id="slide" width="1920" height="1080" src="slides/1.webp" alt="The Decentralized Ledger. Proof of Work and mining statistics in a browser simulator.">
+      </div>
+      <div class="toolbar" hidden>
+        <button id="prev" type="button" aria-label="Previous slide" disabled>←</button>
+        <span id="counter" role="status" aria-atomic="true">1 / 16</span>
+        <button id="next" type="button" aria-label="Next slide">→</button>
+        <button id="full" type="button" hidden>Full screen</button>
+      </div>
+    </section>
+    <div class="files">
+      <a href="presentation.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+      <a href="presentation.pptx" download>Download PowerPoint ↓</a>
+    </div>
+    <section class="guide">
+      <h2>Try your first block</h2>
+      <ol>
+        <li><a href="lab/" target="_blank" rel="noopener">Open the simulator ↗</a> and select <strong>Mining (Proof of Work)</strong>.</li>
+        <li>Set the difficulty to <strong>14 zero bits</strong> and select <strong>Mine one block</strong>. Look at the number of attempts and the elapsed time.</li>
+        <li>To see a block reach another node, go to <strong>Network</strong> and select <strong>Open another node</strong>. Mine one more block and compare the block heights in both tabs.</li>
+      </ol>
+      <p>Each tab acts as a node. Use the same browser profile on one device. The simulator uses test coins and runs entirely in your browser.</p>
+    </section>
+  </main>
+</body>
+</html>
